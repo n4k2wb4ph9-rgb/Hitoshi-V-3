@@ -219,6 +219,7 @@ export default defineConfig(async ({ envMode }) => {
   };
   if (standalone) {
     const hasEngine = !LEFT_OUT.has('webgpu-player');
+    const standalonePort = Number(process.env.PORT) || 3000;
     return {
       plugins: [
         pluginReact(),
@@ -243,7 +244,7 @@ export default defineConfig(async ({ envMode }) => {
           ...(hasEngine ? [engine.copy] : []),
         ],
       },
-      server: { port: 3000, host: '0.0.0.0', strictPort: true },
+      server: { port: standalonePort, host: '0.0.0.0', strictPort: true },
       dev: {
         hmr: false,
       },

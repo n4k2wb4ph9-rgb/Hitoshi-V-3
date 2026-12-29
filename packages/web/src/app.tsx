@@ -4,7 +4,6 @@ import { RouterProvider } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
-import { ThemeProvider } from 'next-themes';
 import { Toaster } from '@aiostreams/ui/toaster';
 import { DirectionProvider } from '@aiostreams/ui/core/direction';
 import { LoadingOverlay } from '@aiostreams/ui/loading-spinner';
@@ -60,6 +59,7 @@ import { SplashEnd } from './lib/splash';
 export default function JellyfinWebApp() {
   React.useEffect(() => {
     const html = document.documentElement;
+    html.classList.add('dark');
     document.body.classList.add('jellyfin-web');
     html.dataset.host = currentHost().name;
     html.toggleAttribute('data-keyboard-pans', !!currentHost().keyboardPans);
@@ -75,26 +75,24 @@ export default function JellyfinWebApp() {
   const rtl = isRtl(i18n.locale);
   return (
     <DirectionProvider dir={rtl ? 'rtl' : 'ltr'}>
-      <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
-        <MotionConfig reducedMotion="user">
-          <Toaster
-            // It reads its props once.
-            key={rtl ? 'rtl' : 'ltr'}
-            dir={rtl ? 'rtl' : 'ltr'}
-            swipeDirections={['top', rtl ? 'left' : 'right']}
-            containerAriaLabel={t`Notifications`}
-            offset={{ top: 'calc(24px + env(safe-area-inset-top))' }}
-            mobileOffset={{ top: 'calc(16px + env(safe-area-inset-top))' }}
-          />
-          <PageBackground router={webRouter} />
-          <ThemeStyles />
-          <InputSetup router={webRouter} />
-          {shellHost() && <ShellSetup />}
-          {currentHost().window && <WindowControls />}
-          {currentHost().noBrowser && <LinkCode />}
-          {__STANDALONE__ ? <Standalone /> : <Served />}
-        </MotionConfig>
-      </ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <Toaster
+          // It reads its props once.
+          key={rtl ? 'rtl' : 'ltr'}
+          dir={rtl ? 'rtl' : 'ltr'}
+          swipeDirections={['top', rtl ? 'left' : 'right']}
+          containerAriaLabel={t`Notifications`}
+          offset={{ top: 'calc(24px + env(safe-area-inset-top))' }}
+          mobileOffset={{ top: 'calc(16px + env(safe-area-inset-top))' }}
+        />
+        <PageBackground router={webRouter} />
+        <ThemeStyles />
+        <InputSetup router={webRouter} />
+        {shellHost() && <ShellSetup />}
+        {currentHost().window && <WindowControls />}
+        {currentHost().noBrowser && <LinkCode />}
+        {__STANDALONE__ ? <Standalone /> : <Served />}
+      </MotionConfig>
     </DirectionProvider>
   );
 }

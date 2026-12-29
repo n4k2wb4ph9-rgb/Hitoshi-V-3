@@ -9,7 +9,7 @@
     "build": "rsbuild build",
     "build:standalone": "rsbuild build --env-mode standalone",
     "typecheck": "tsc --noEmit",
-    "preview": "rsbuild preview --host 0.0.0.0 --port 3000",
+    "preview": "rsbuild preview --env-mode standalone --host 0.0.0.0",
     "lint": "eslint src",
     "i18n:extract": "lingui extract --clean && lingui extract-template"
   },

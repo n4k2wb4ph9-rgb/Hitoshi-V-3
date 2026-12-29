@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "npm run dev:standalone --workspace=@aiostreams/web",
     "build": "npm run build:standalone --workspace=@aiostreams/web",
-    "start": "npm run preview --workspace=@aiostreams/web",
+    "start": "node packages/web/serve.mjs",
     "preview": "npm run preview --workspace=@aiostreams/web",
     "lint": "npm run typecheck --workspace=@aiostreams/web",
     "format": "prettier --write \"packages/web/src/**/*.{ts,tsx}\""
