@@ -175,7 +175,17 @@ export default defineConfig(async ({ envMode }) => {
     // Set by the TV apps' build: they have no bridge to tell the page.
     __APP_VERSION__: JSON.stringify(process.env.APP_VERSION || null),
   };
-  const pageIcons = process.env.PAGE_ICONS === 'true';
+  const pageIcons = process.env.PAGE_ICONS !== 'false';
+  const resolve = {
+    alias: {
+      '@aiostreams/core/src/utils': fileURLToPath(
+        new URL('../core/src/utils', import.meta.url)
+      ),
+      '@aiostreams/core$': fileURLToPath(
+        new URL('./src/shims/core.ts', import.meta.url)
+      ),
+    },
+  };
   const source = {
     entry: { index: './src/main.tsx' },
     define,
@@ -216,6 +226,7 @@ export default defineConfig(async ({ envMode }) => {
         pluginLeaveOut(),
         pluginBridge(),
       ],
+      resolve,
       source,
       tools,
       html: {
@@ -232,11 +243,15 @@ export default defineConfig(async ({ envMode }) => {
           ...(hasEngine ? [engine.copy] : []),
         ],
       },
-      server: { port: devServerPort + 1 },
+      server: { port: 3000, host: '0.0.0.0', strictPort: true },
+      dev: {
+        hmr: false,
+      },
     };
   }
   return {
     plugins: [pluginReact(), pluginLicenses([engine.root])],
+    resolve,
     source,
     tools,
     html: {

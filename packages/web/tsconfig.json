@@ -11,7 +11,9 @@
     "declaration": false,
     "noEmit": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@aiostreams/core": ["./src/shims/core.ts"],
+      "@aiostreams/core/src/utils/*": ["../core/src/utils/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "rsbuild.config.ts", "licenses-plugin.ts"]
